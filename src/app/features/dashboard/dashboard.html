@@ -15,12 +15,23 @@
       <p class="mt-1 text-xs text-ink-soft/70">ativos + inativos</p>
     </article>
 
-    @for (card of cardsPendentes; track card.titulo) {
-      <article class="rounded-xl border border-outline-soft/50 bg-surface-card p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
-        <p class="text-sm font-medium text-ink-soft">{{ card.titulo }}</p>
-        <p class="mt-2 text-3xl font-bold text-brand-500">—</p>
-        <p class="mt-1 text-xs text-ink-soft/70">{{ card.nota }}</p>
-      </article>
-    }
+    <a
+      routerLink="/sugestoes"
+      class="block rounded-xl border border-outline-soft/50 bg-surface-card p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-2 focus-visible:outline-brand-500"
+    >
+      <p class="text-sm font-medium text-ink-soft">Sugestões pendentes</p>
+      <p class="mt-2 text-3xl font-bold text-brand-500" data-testid="sugestoes-pendentes">
+        {{ carregandoSugestoes() ? '…' : (sugestoesPendentes() ?? '—') }}
+      </p>
+      <p class="mt-1 text-xs text-ink-soft/70">aguardando moderação</p>
+    </a>
+
+    <article class="rounded-xl border border-outline-soft/50 bg-surface-card p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+      <p class="text-sm font-medium text-ink-soft">Feedbacks (90 dias)</p>
+      <p class="mt-2 text-3xl font-bold text-brand-500" data-testid="feedbacks-90-dias">
+        {{ carregandoFeedbacks() ? '…' : (feedbacks90Dias() ?? '—') }}
+      </p>
+      <p class="mt-1 text-xs text-ink-soft/70">todos os hospitais</p>
+    </article>
   </section>
 </div>
